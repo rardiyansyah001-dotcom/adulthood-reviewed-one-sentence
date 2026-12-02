@@ -1,41 +1,37 @@
-"""Adulthood, reviewed in one sentence.
+#!/usr/bin/env python3
+"""Adulthood, Reviewed in One Sentence — v2.
 
-Writes a one-sentence product review of being an adult to
-``/output/entry.txt`` (or ``$MAKEFUN_OUTPUT_DIR/entry.txt``).
+Writes the one-sentence product review of being an adult to
+/output/entry.txt (or $MAKEFUN_OUTPUT_DIR/entry.txt when set).
 
-The review is a store-review complaint in the would-not-recommend voice:
-adulthood promised freedom and delivered a 6 a.m. alarm, a rent bill,
-and a back that clicks whenever it rains. One sentence, 23 words,
-132 characters -- inside the gate (1-160 characters, at most 25 words).
+v2 line (20 words): a childhood dream of adulthood — eating ice cream
+for dinner — colliding with the adult reality of worrying about
+cholesterol. Review voice from the first words, one concrete image,
+funniest word at the very end.
 """
 
 import os
-from pathlib import Path
 
-REVIEW = (
-    "Would not recommend: adulthood promised freedom and delivered "
-    "a 6 a.m. alarm, a rent bill, and a back that clicks whenever "
-    "it rains."
-)
+LINE = "Would not recommend: I became an adult to eat ice cream for dinner, and now I just worry about cholesterol."
 
 MAX_CHARS = 160
 MAX_WORDS = 25
 
 
-def main() -> None:
-    review = REVIEW.strip()
-    if not review or any(c in review for c in ("\n", "\r", "\t")):
-        raise ValueError("review must be a single non-empty line")
-    if len(review) > MAX_CHARS:
-        raise ValueError("review exceeds the 160-character gate")
-    if len(review.split()) > MAX_WORDS:
-        raise ValueError("review exceeds the 25-word limit")
-
-    out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
-    out_dir.mkdir(parents=True, exist_ok=True)
-    target = out_dir / "entry.txt"
-    target.write_text(review + "\n", encoding="utf-8")
-    os.chmod(target, 0o644)
+def main():
+    line = LINE.strip()
+    if "\n" in line or "\r" in line:
+        raise ValueError("entry must be a single line")
+    if not 1 <= len(line) <= MAX_CHARS:
+        raise ValueError(f"entry must be 1-{MAX_CHARS} chars, got {len(line)}")
+    words = line.split()
+    if len(words) > MAX_WORDS:
+        raise ValueError(f"entry must be at most {MAX_WORDS} words, got {len(words)}")
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    path = os.path.join(out_dir, "entry.txt")
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(line + "\n")
+    os.chmod(path, 0o644)
 
 
 if __name__ == "__main__":
