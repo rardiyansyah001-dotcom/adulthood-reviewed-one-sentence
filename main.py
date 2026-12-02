@@ -22,6 +22,8 @@ def main():
     line = LINE.strip()
     if "\n" in line or "\r" in line:
         raise ValueError("entry must be a single line")
+    if not line.endswith((".", "!", "?")):
+        raise ValueError("entry must be one sentence, ending in . ! or ?")
     if not 1 <= len(line) <= MAX_CHARS:
         raise ValueError(f"entry must be 1-{MAX_CHARS} chars, got {len(line)}")
     words = line.split()
