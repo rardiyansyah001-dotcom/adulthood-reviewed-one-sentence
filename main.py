@@ -1,18 +1,19 @@
 #!/usr/bin/env python3
-"""Adulthood, Reviewed in One Sentence — v2.
+"""Adulthood, Reviewed in One Sentence — v3.
 
 Writes the one-sentence product review of being an adult to
 /output/entry.txt (or $MAKEFUN_OUTPUT_DIR/entry.txt when set).
 
-v2 line (20 words): a childhood dream of adulthood — eating ice cream
-for dinner — colliding with the adult reality of worrying about
-cholesterol. Review voice from the first words, one concrete image,
+v3 line (20 words): the canonical childhood dream of adulthood —
+buying whatever you want — colliding with the adult reality of
+getting excited about a new vacuum cleaner. Review voice from the
+first words, one concrete observable behaviour as the punch,
 funniest word at the very end.
 """
 
 import os
 
-LINE = "Would not recommend: I became an adult to eat ice cream for dinner, and now I just worry about cholesterol."
+LINE = "One star: I grew up to buy whatever I want, and now I get excited about a new vacuum cleaner."
 
 MAX_CHARS = 160
 MAX_WORDS = 25
